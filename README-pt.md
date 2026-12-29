@@ -371,7 +371,7 @@ Os testes ficam em `tests/unit/` e `tests/functional/`, como `*.spec.ts`, e simu
 (`typescript-native`) fornece o `tsc`; o alias `typescript` fica no TypeScript 6 para compatibilidade das ferramentas.
 
 A [CI](.github/workflows/ci-cd.yml) roda em pushes para `main` e `develop` e em pull requests para `main`: instalação
-congelada, lint, typecheck, todas as suítes e build.
+congelada, lint, typecheck, todas as suítes e build. Um segundo job sobe a imagem de produção com o Compose e confere a saúde dela.
 
 ## Contribuição
 

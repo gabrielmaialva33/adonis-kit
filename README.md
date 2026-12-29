@@ -370,7 +370,7 @@ Tests live in `tests/unit/` and `tests/functional/` as `*.spec.ts`, and fake ema
 (`typescript-native`) supplies `tsc`; the `typescript` alias stays on TypeScript 6 for tooling compatibility.
 
 [CI](.github/workflows/ci-cd.yml) runs on pushes to `main` and `develop` and on pull requests to `main`: frozen install,
-lint, typecheck, all suites and build.
+lint, typecheck, all suites and build. A second job boots the production image with Compose and checks its health.
 
 ## Contributing
 
