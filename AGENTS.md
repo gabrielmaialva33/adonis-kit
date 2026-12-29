@@ -2,7 +2,7 @@
 
 ## Scope and layout
 
-Adonis Kit is an AdonisJS 7 API with Node 24.21.0, pnpm 11 and TypeScript. Backend domains live in `app/modules/<domain>/`, each owning controllers, services, repositories, models, validators, interfaces and `routes.ts`. Use `app/shared/` for cross-cutting middleware, JWT support and shared repositories/services, and `app/exceptions/` for typed errors.
+Adonis Kit is an AdonisJS 7 API with Node 24.24.0, pnpm 11 and TypeScript. Backend domains live in `app/modules/<domain>/`, each owning controllers, services, repositories, models, validators, interfaces and `routes.ts`. Use `app/shared/` for cross-cutting middleware, JWT support and shared repositories/services, and `app/exceptions/` for typed errors.
 
 Follow controller → service → repository → model; inject dependencies with `@inject()`. Register module routes from `start/routes.ts`. Imports use `#modules/*`, `#shared/*`, `#exceptions/*` and other aliases declared in `package.json`. Do not restore legacy per-layer aliases or the default `app/controllers`/`app/models` layout.
 

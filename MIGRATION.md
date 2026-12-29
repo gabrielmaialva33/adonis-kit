@@ -4,7 +4,7 @@ This guide compares the previous `adonis-kit` implementation at `71ef888` with t
 
 ## Runtime, layout and installation
 
-Use Node 24.21.0 from `.nvmrc` and pnpm 11 pinned in `package.json`. Install with `pnpm install --frozen-lockfile`. TypeScript 6 and 7 coexist for tool compatibility; use the repository scripts instead of assuming a global compiler. Run Ace with `pnpm ace <command>` through the TypeScript loader.
+Use Node 24.24.0 from `.nvmrc` and pnpm 11 pinned in `package.json`. Install with `pnpm install --frozen-lockfile`. TypeScript 6 and 7 coexist for tool compatibility; use the repository scripts instead of assuming a global compiler. Run Ace with `pnpm ace <command>` through the TypeScript loader.
 
 Domain code moves from `app/controllers`, `app/services`, `app/repositories`, `app/models`, `app/routes` and `app/validators` into `app/modules/<domain>/`. Cross-cutting middleware, JWT support and shared repositories/services live in `app/shared/`; errors remain in `app/exceptions/`. Replace old per-layer import aliases with `#modules/*`, `#shared/*` and `#exceptions/*`. Follow controller → service → repository → model with injected dependencies and register module routes in `start/routes.ts`.
 
