@@ -1,0 +1,39 @@
+version: 2
+
+# The Node and pnpm pins are updated by hand: .nvmrc, Dockerfile, package.json and
+# the docs must change together (see tests/unit/deployment/deployment.spec.ts).
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Blocked by @adonisjs/cache 2.x, which only accepts @adonisjs/redis ^10.
+      - dependency-name: '@adonisjs/redis'
+        update-types: ['version-update:semver-major']
+      # Blocked by flydrive 2.x, which only accepts @google-cloud/storage ^7 or ^8.
+      - dependency-name: '@google-cloud/storage'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
+
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: monthly
+    ignore:
+      # Major upgrades of the data services need a reviewed data migration.
+      - dependency-name: postgres
+        update-types: ['version-update:semver-major']
+      - dependency-name: redis
+        update-types: ['version-update:semver-major']
