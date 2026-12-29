@@ -77,6 +77,9 @@ importers:
       reflect-metadata:
         specifier: ^0.2.2
         version: 0.2.2
+      yaml:
+        specifier: ^2.9.1
+        version: 2.9.1
     devDependencies:
       '@adonisjs/assembler':
         specifier: ^8.6.0
@@ -147,9 +150,6 @@ importers:
       typescript-native:
         specifier: npm:typescript@~7.0.2
         version: typescript@7.0.2
-      yaml:
-        specifier: ^2.9.1
-        version: 2.9.1
 
 packages:
 

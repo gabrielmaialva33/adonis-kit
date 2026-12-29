@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join, posix, relative } from 'node:path'
 import { test } from '@japa/runner'
@@ -129,6 +129,14 @@ test.group('Deployment contracts', () => {
       tsconfig.include.includes('commands/**/*.ts'),
       'Custom Ace commands would be absent from the production build'
     )
+  })
+
+  test('ships the YAML parser that the i18n loader imports at runtime', () => {
+    // @adonisjs/i18n declares yaml as an optional peer and imports it lazily, so
+    // a devDependency passes every local check and only breaks production boots.
+    const locales = readdirSync('resources/lang', { recursive: true, encoding: 'utf8' })
+    assert.ok(locales.some((file) => /\.ya?ml$/.test(file)))
+    assert.ok(manifest.dependencies.yaml, 'yaml must be a production dependency')
   })
 
   test('selects GCS versions accepted by the actual Flydrive adapter', () => {
